@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Taller Fabi v0.35 PRUEBAS</title>
+<title>Taller Fabi v0.37 · PANEL DE CONTROL · PRUEBAS</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -74,12 +74,24 @@ button{width:100%;border:0;border-radius:10px;padding:13px;font-size:16px;font-w
 .printRow{margin-bottom:8px}
 .printLabel{font-weight:700}
 .printFull{grid-column:1/-1}
+
+.demoNotice{max-width:850px;margin:0 auto 12px;background:#fff4d6;color:#815300;border:1px solid #f2cc68;border-radius:12px;padding:12px;font-size:13px;font-weight:700}
+.dashboard h1{margin:6px 0;font-size:29px}.dashboard p{margin:7px 0;color:#58677b}.eyebrow{font-size:11px;letter-spacing:1.2px;font-weight:800;color:#2869a9}
+.welcome{background:linear-gradient(120deg,#eaf3ff,#fff);border:1px solid #d7e7f8;border-radius:16px;padding:20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:15px}.welcome button{max-width:180px}
+.dashGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.dashTile{background:white;color:#172238;text-align:left;border:1px solid #dce5ef;box-shadow:0 4px 12px #102f4c0c;padding:19px;display:flex;flex-direction:column;gap:9px;min-height:145px}.dashTile span{font-size:13px;color:#53647b}.dashTile strong{font-size:29px}.dashTile small{color:#1769c2;font-weight:700}.dashTile:hover,.dashLine:hover{outline:2px solid #1769c2}
+.miniBtn{width:auto;padding:8px 10px;font-size:12px;background:#eaf0f7;color:#17365d}.dashLine{background:#f7faff;color:#172238;text-align:left;display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:13px;border:1px solid #dce5ef}.dashLine.urgent{background:#fff5f5;border-left:5px solid #dc2626}.dashLine small{font-size:13px;font-weight:400}.quickGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}.quickGrid button{padding:14px 5px;font-size:13px}
+.topTabs{grid-template-columns:repeat(6,1fr)}.nav{grid-template-columns:repeat(6,1fr)}.nav button{font-size:11px;padding:15px 0}
+@media(min-width:1000px){main{max-width:1100px}.demoNotice{max-width:1100px}.dashGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.welcome{padding:26px}}
+@media(max-width:550px){.welcome{display:block}.welcome button{max-width:100%;margin-top:10px}.dashTile{padding:13px;min-height:125px}.dashTile strong{font-size:23px}.dashboard h1{font-size:24px}.quickGrid button{font-size:12px}}
+ .testNote{background:#fff7e6;color:#754b00;border:1px solid #f0c36d;border-radius:11px;padding:11px 14px;margin-bottom:12px;font-size:13px;font-weight:700}
+ .dashTile:focus-visible,.dashLine:focus-visible{outline:3px solid #1769c2;outline-offset:2px}
+ @media(max-width:550px){.testNote{font-size:12px}}
 </style>
 </head>
 <body>
 <header>
   <div class="headerRow">
-    <div><b>TALLER FABI DOMÍNGUEZ</b><div style="font-size:12px">v0.35 · IMPRESIÓN DE HOJAS Y AGENDA</div></div>
+    <div><b>TALLER FABI DOMÍNGUEZ</b><div style="font-size:12px">v0.37 · PANEL MODERNO · PRUEBAS</div></div>
     <div id="syncBadge" class="syncBadge">💾 Local</div>
   </div>
 </header>
@@ -98,14 +110,28 @@ button{width:100%;border:0;border-radius:10px;padding:13px;font-size:16px;font-w
 </div>
 
 <div id="app">
+  <section id="inicio" class="dashboard">
+    <div class="testNote">🧪 v0.37 en pruebas · Consulta los datos reales. No hagas cambios hasta que terminemos las comprobaciones.</div>
+    <div class="welcome"><div><div class="eyebrow">PANEL DE CONTROL · TALLER FABI</div><h1>Buenos días 👋</h1><p>Tu taller, de un vistazo. Pulsa cualquier tarjeta para entrar.</p></div><button class="green" onclick="mostrar('hojas')">➕ NUEVA HOJA</button></div>
+    <div class="dashGrid">
+      <button class="dashTile" onclick="mostrar('hojas')"><span>🔧 TRABAJOS ABIERTOS</span><strong id="dashAbiertos">0</strong><small>Ver hojas pendientes →</small></button>
+      <button class="dashTile" onclick="mostrar('agenda')"><span>📅 CITAS DE HOY</span><strong id="dashCitas">0</strong><small>Consultar agenda →</small></button>
+      <button class="dashTile" onclick="mostrar('caja')"><span>💰 CAJA DE HOY</span><strong id="dashCaja">0,00 €</strong><small>Ver movimientos →</small></button>
+      <button class="dashTile" onclick="mostrar('deudores')"><span>🔴 PENDIENTE DE COBRO</span><strong id="dashDeudas">0,00 €</strong><small>Ver deudores →</small></button>
+    </div>
+    <div class="card"><div class="sectionTitle"><h2>🔴 Trabajos urgentes</h2><button class="miniBtn" onclick="mostrar('hojas')">VER TODOS →</button></div><div id="dashUrgentes"></div></div>
+    <div class="card"><div class="sectionTitle"><h2>📅 Agenda de hoy</h2><button class="miniBtn" onclick="mostrar('agenda')">ABRIR AGENDA →</button></div><div id="dashAgenda"></div></div>
+    <div class="quickGrid"><button onclick="mostrar('historial')">🗄️ HISTORIAL</button><button onclick="mostrar('caja')">💰 CAJA</button><button onclick="mostrar('deudores')">🔴 DEUDORES</button><button type="button" onclick="window.open('https://docs.google.com/spreadsheets/d/1cwx6sjHrz1BHUcLgptC6CMbapTyFb5u-/edit?gid=1977474055#gid=1977474055', '_blank', 'noopener,noreferrer')">📊 EXCEL DE GESTIÓN ↗</button></div>
+  </section>
   <div class="topTabs">
+    <button class="light" onclick="mostrar('inicio')">🏠 INICIO</button>
     <button onclick="mostrar('hojas')">🔧 HOJAS DE TRABAJO</button>
     <button onclick="mostrar('agenda')">📅 AGENDA</button>
     <button onclick="mostrar('historial')">🗄️ HISTORIAL</button>
-    <button class="green" onclick="mostrar('caja')">💰 CAJA</button><button onclick="mostrar('deudores')">🔴 DEUDORES</button>
+    <button class="green" onclick="mostrar('caja')">💰 CAJA</button><button onclick="mostrar('deudores')">🔴 DEUDORES</button><button type="button" onclick="window.open('https://docs.google.com/spreadsheets/d/1cwx6sjHrz1BHUcLgptC6CMbapTyFb5u-/edit?gid=1977474055#gid=1977474055', '_blank', 'noopener,noreferrer')">📊 EXCEL DE GESTIÓN ↗</button>
   </div>
 
-  <section id="hojas">
+  <section id="hojas" class="hide">
   <div class="card">
   <div class="sectionTitle"><h2>🔧 HOJA DE TRABAJO</h2><span class="badge">HOJAS</span></div>
   <button class="green" onclick="dictarHojaCompleta()">🎤 DICTAR HOJA ENTERA</button>
@@ -214,6 +240,7 @@ button{width:100%;border:0;border-radius:10px;padding:13px;font-size:16px;font-w
 </main>
 
 <nav class="nav">
+<button onclick="mostrar('inicio')">🏠 INICIO</button>
 <button onclick="mostrar('hojas')">🔧 HOJAS</button>
 <button onclick="mostrar('agenda')">📅 AGENDA</button>
     <button onclick="mostrar('historial')">🗄️ HISTORIAL</button>
@@ -225,7 +252,7 @@ const $=x=>document.getElementById(x);
 const LOCAL_KEY='taller_fabi_v015';
 
 // ===== CONFIGURACIÓN SUPABASE =====
-// Cuando tengamos el proyecto Supabase, pondremos aquí la URL y la clave pública.
+// Conexión al proyecto existente del taller.
 const SUPABASE_URL='https://ookaoeqpxhhexxbjqnqn.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Gh97E8o5lvSUMejWPhavqQ_UCray_kd';
 const REMOTE_CONFIGURED = SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.startsWith('PON_AQUI');
@@ -279,6 +306,7 @@ $('agendaDia').value=$('agendaFecha').value=hoy();
 $('deudaFecha').value=hoy();
 
 function mostrar(sec){
+  $('inicio').classList.toggle('hide',sec!=='inicio');
   $('hojas').classList.toggle('hide',sec!=='hojas');
   $('caja').classList.toggle('hide',sec!=='caja');
   $('agenda').classList.toggle('hide',sec!=='agenda');
@@ -288,7 +316,7 @@ function mostrar(sec){
   render();
 }
 function saveLocal(){localStorage.setItem(LOCAL_KEY,JSON.stringify(db));render()}
-function saveDeudas(){localStorage.setItem('taller_fabi_deudas_sync_v030',JSON.stringify(deudas));render()}
+function saveDeudas(){localStorage.setItem(DEUDAS_KEY,JSON.stringify(deudas));render()}
 function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
 
 async function init(){
@@ -494,11 +522,41 @@ function editar(id){
   $('obs').value=obsLimpias(x.obs); $('prioridad').value=prioridadDe(x); cargarCobroHoja(id);
   mostrar('hojas'); actualizarAvisoDeuda(); $('vozEstado').textContent='✏️ Modifica lo necesario y pulsa GUARDAR HOJA.';
 }
+function bloqueCobroImpresion(x, usarFormulario=false){
+  // Prioridad a la deuda sincronizada asociada exactamente a esta hoja.
+  const id=Number(x.id||0);
+  const deuda=id?deudas.find(d=>Number(d.hojaId)===id):null;
+  let total, pagado, pendiente, origen, fechaUltimoPago=null;
+  if(deuda){
+    total=Number(deuda.total||0);
+    pendiente=pendienteDeuda(deuda);
+    pagado=Math.max(0,total-pendiente);
+    origen='Según registro de Deudores';
+    const pagosFechados=(deuda.pagos||[]).filter(p=>Number(p.importe)>0 && /^\d{4}-\d{2}-\d{2}$/.test(String(p.fecha||'')));
+    if(pagosFechados.length)fechaUltimoPago=pagosFechados.map(p=>p.fecha).sort().at(-1);
+  }else{
+    const c=usarFormulario?{total:$('cobroTotal').value,pagado:$('cobroPagado').value}:cobrosHoja[id];
+    if(!c || String(c.total??'').trim()==='')return '<div class="printRow printFull" style="border-top:2px solid #333;padding-top:12px"><b>Importe pendiente:</b> No registrado en esta hoja.</div>';
+    total=numeroDinero(c.total); pagado=numeroDinero(c.pagado||'0');
+    if(!Number.isFinite(total)||!Number.isFinite(pagado))return '<div class="printRow printFull"><b>Importe pendiente:</b> Datos de cobro sin validar.</div>';
+    pendiente=Math.max(0,total-pagado);
+    origen='Importes anotados en esta hoja (guardados en este navegador)';
+  }
+  return `<div class="printRow printFull" style="margin-top:12px;padding:12px;border:2px solid #333;border-radius:7px">
+    <b>RESUMEN DE COBRO DE ESTA REPARACIÓN</b><br>
+    Importe total: ${euros(total)}<br>
+    Cantidad cobrada: ${euros(pagado)}<br>
+    <b>Fecha del último pago:</b> ${fechaUltimoPago?escHtml(fechaUltimoPago.split('-').reverse().join('/')):(pagado>0?'Fecha no registrada':'Sin pagos registrados')}<br>
+    <strong style="font-size:18px">PENDIENTE DE COBRO: ${euros(pendiente)}</strong><br>
+    <small>${escHtml(origen)}</small>
+  </div>`;
+}
 function imprimirHojaActual(){
   const campos=['fecha','cliente','telefono','matricula','vehiculo','km','direccion','trabajo','obs','estado'];
   const x=Object.fromEntries(campos.map(k=>[k,$(k).value]));
   x.obs=obsConPrioridad(x.obs,$('prioridad').value);
-  imprimirDatosHoja(x);
+  x.id=Number($('editId').value)||0;
+  imprimirDatosHoja(x,true);
 }
 function imprimirCita(id){
   const c=db.agenda.find(x=>x.id===id);
@@ -507,7 +565,7 @@ function imprimirCita(id){
     vehiculo:c.vehiculo,km:'',direccion:'',trabajo:c.trabajo,
     obs:'Cita de agenda · '+(c.estado||'Pendiente'),estado:'Cita programada'});
 }
-function imprimirDatosHoja(x){
+function imprimirDatosHoja(x,usarFormulario=false){
   let area=$('printArea');
   if(!area){area=document.createElement('div');area.id='printArea';document.body.appendChild(area)}
   const e=v=>escHtml(v||'');
@@ -523,27 +581,13 @@ function imprimirDatosHoja(x){
   <div class="printRow"><span class="printLabel">Dirección:</span> ${e(x.direccion)}</div>
   <div class="printRow printFull"><span class="printLabel">Trabajos a realizar:</span><br>${e(x.trabajo).replace(/\\n/g,'<br>')}</div>
   <div class="printRow printFull"><span class="printLabel">Observaciones:</span><br>${e(obsLimpias(x.obs)).replace(/\\n/g,'<br>')}</div>
+  ${bloqueCobroImpresion(x,usarFormulario)}
   </div></div>`;
   setTimeout(()=>window.print(),50);
 }
 function imprimirHoja(id){
   const x=db.trabajos.find(a=>a.id===id); if(!x)return;
-  let area=$('printArea');
-  if(!area){area=document.createElement('div');area.id='printArea';document.body.appendChild(area)}
-  area.innerHTML=`<div class="printSheet"><h1>HOJA DE TRABAJO · TALLER FABI DOMÍNGUEZ</h1><div class="printGrid">
-  <div class="printRow"><span class="printLabel">Fecha:</span> ${x.fecha||''}</div>
-  <div class="printRow"><span class="printLabel">Estado:</span> ${x.estado||''}</div>
-  <div class="printRow"><span class="printLabel">Prioridad:</span> ${prioridadDe(x)}</div>
-  <div class="printRow"><span class="printLabel">Cliente:</span> ${x.cliente||''}</div>
-  <div class="printRow"><span class="printLabel">Teléfono:</span> ${x.telefono||''}</div>
-  <div class="printRow"><span class="printLabel">Matrícula:</span> ${x.matricula||''}</div>
-  <div class="printRow"><span class="printLabel">Vehículo:</span> ${x.vehiculo||''}</div>
-  <div class="printRow"><span class="printLabel">Kilómetros:</span> ${x.km||''}</div>
-  <div class="printRow"><span class="printLabel">Dirección:</span> ${x.direccion||''}</div>
-  <div class="printRow printFull"><span class="printLabel">Trabajos a realizar:</span><br>${(x.trabajo||'').replace(/\n/g,'<br>')}</div>
-  <div class="printRow printFull"><span class="printLabel">Observaciones:</span><br>${obsLimpias(x.obs).replace(/\n/g,'<br>')}</div>
-  </div></div>`;
-  setTimeout(()=>window.print(),50);
+  imprimirDatosHoja(x,false);
 }
 
 function dictarCaja(){
@@ -606,7 +650,7 @@ function datosCajaMes(){const mes=$('mesCaja').value||hoy().slice(0,7);const a=d
 function imprimirCajaMes(){const d=datosCajaMes(),dinero=n=>Number(n).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';const f=d.a.length?d.a.map(x=>`<div class="printRow" style="border-bottom:1px solid #999;padding:8px 0"><b>${escHtml(x.fecha)} · ${x.tipo==='entrada'?'ENTRADA':'SALIDA'} · ${dinero(x.importe)}</b><br>${escHtml(x.concepto)}</div>`).join(''):'<p>No hay movimientos en este mes.</p>';imprimirListado('LISTADO DE CAJA · TALLER FABI DOMÍNGUEZ',escHtml(d.mes),`<div><b>Entradas:</b> ${dinero(d.entradas)} &nbsp; <b>Salidas:</b> ${dinero(d.salidas)} &nbsp; <b>Resultado:</b> ${dinero(d.resultado)}</div>`+f)}
 
 
-// ===== DEUDORES: módulo independiente de pruebas, SOLO LOCAL =====
+// ===== DEUDORES =====
 const euros=n=>Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const claveCliente=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 const numeroDinero=s=>{const t=String(s||'').trim().replace(/\s/g,'');return Number(t.includes(',')?t.replace(/\./g,'').replace(',','.'):t)};
@@ -782,7 +826,21 @@ function renderHistorial(){
   $('resumenHistorial').textContent=visibles.length+' de '+terminadas.length+' trabajos archivados';
   $('lista').innerHTML=visibles.length?visibles.map(x=>`<div class="item"><b>${escHtml(x.fecha)} · ${escHtml(x.cliente)}</b><div>${escHtml(x.matricula||'')} · ${escHtml(x.vehiculo||'')}</div><div>${escHtml(x.trabajo)}</div><div class="actions"><button onclick="editar(${x.id})">✏️ CONSULTAR / MODIFICAR</button><button onclick="imprimirHoja(${x.id})">🖨️ IMPRIMIR</button></div><div class="small">Archivado · Las deudas se conservan</div></div>`).join(''):'<div>No hay trabajos archivados que coincidan con la búsqueda.</div>';
 }
+function renderDashboard(){
+  const abiertos=db.trabajos.filter(x=>(x.estado||'').toLowerCase()!=='terminado');
+  const citas=db.agenda.filter(x=>x.fecha===hoy());
+  const cajaHoy=db.mov.filter(x=>x.fecha===hoy()).reduce((a,x)=>a+(x.tipo==='entrada'?1:-1)*Number(x.importe||0),0);
+  const deuda=deudas.reduce((a,d)=>a+pendienteDeuda(d),0);
+  $('dashAbiertos').textContent=abiertos.length;
+  $('dashCitas').textContent=citas.length;
+  $('dashCaja').textContent=euros(cajaHoy);
+  $('dashDeudas').textContent=euros(deuda);
+  const urg=abiertos.filter(x=>prioridadDe(x)==='Alta');
+  $('dashUrgentes').innerHTML=urg.length?urg.map(x=>`<button class="dashLine urgent" onclick="editar(${x.id})"><b>🔴 ${escHtml(x.cliente)}</b><span>${escHtml(x.matricula)} · ${escHtml(x.vehiculo)}</span><small>${escHtml(x.trabajo)}</small></button>`).join(''):'<p class="small">No hay trabajos urgentes registrados.</p>';
+  $('dashAgenda').innerHTML=citas.length?citas.map(x=>`<button class="dashLine" onclick="mostrar('agenda')"><b>${escHtml(x.cliente)}</b><span>${escHtml(x.matricula)} · ${escHtml(x.vehiculo)}</span><small>${escHtml(x.trabajo)}</small></button>`).join(''):'<p class="small">No hay citas para hoy.</p>';
+}
 function render(){
+  renderDashboard();
   renderAgenda();
   renderDeudas();
   $('saldo').textContent=db.caja.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
@@ -811,6 +869,7 @@ function render(){
   renderHistorial();
   $('movs').innerHTML=db.mov.length?db.mov.map(x=>`<div class="item"><b>${x.fecha} · ${x.tipo==='entrada'?'➕':'➖'} ${Number(x.importe).toFixed(2)} €</b><div>${x.concepto}</div><div class="actions"><button class="light" onclick="eliminarCaja(${x.id})">🗑️ BORRAR</button></div></div>`).join(''):'<div>Sin movimientos.</div>';
 }
+
 init();
 </script>
 </body>
